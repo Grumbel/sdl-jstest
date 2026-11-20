@@ -35,6 +35,15 @@ buttons under test into key presses.
 | Hold any button 2 s | Leave a test view, back to the menu |
 | Touch / mouse | Click a row |
 
+## Graphics (SDL3 only)
+
+SDL3 needs the Mali EGL library on current ArkOS/dArkOS images (`libEGL.so.1`
+is a non-Mali stub). `launch.sh` sets `SDL_VIDEODRIVER=kmsdrm` and
+`SDL_EGL_LIBRARY` to `/usr/lib/aarch64-linux-gnu/libMali.so` when that file
+exists. SDL1/SDL2 launchers are unchanged. Running `sdl3-jstest` by hand
+from SSH needs the same exports and a free DRM device (stop EmulationStation
+first).
+
 ## Logs
 
 Each launcher writes `sdl-jstest/log-<program>.txt`: the startup report
